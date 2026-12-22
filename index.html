@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060d1c">
+  <meta name="description" content="Race through 90 locations in KM 6769 World Tour. Pick a car, start a career or take on a time trial with touch or keyboard controls.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/km192.png">
+  <link rel="preload" href="./assets/paris.webp" as="image">
+  <title>KM 6769 · World Tour</title>
+  <style>
+    html,body{margin:0;background:#060d1c}
+    #boot{position:fixed;inset:0;z-index:10000;display:grid;align-content:center;justify-items:start;gap:16px;padding:7vw;color:#fff;overflow:auto;background:linear-gradient(90deg,#040b19fa,#051025b8 47%,#05112720),url("./assets/paris.webp") 60% center/cover no-repeat;font:16px/1.5 system-ui,sans-serif}
+    #boot strong{font:bold italic clamp(32px,7vw,80px)/1 system-ui,sans-serif;letter-spacing:-.055em}
+    #boot b{color:#ffb748}
+    #boot p{max-width:26rem;margin:0;color:#f1f4fd}
+    #boot a{font-weight:700;display:inline-block;background:#ffb548;color:#161008;text-decoration:none;padding:.6em 1.3em;border-radius:7px}
+    #boot div[hidden]{display:none}
+    #boot div a{margin-top:12px}
+    #boot .brandline{border-left:5px solid #ff8f20;padding-left:10px;font-size:12px;font-weight:750;letter-spacing:.24em}
+  </style>
+</head>
+<body>
+  <section id="boot" role="status" aria-live="polite">
+    <span class="brandline">WORLD TOUR</span>
+    <strong>KM <b>6769</b></strong>
+    <p id="bootStatus">Opening the game…</p>
+    <div id="bootHelp" hidden>
+      <p id="tip"></p>
+      <a href="./index.html">Try again</a>
+    </div>
+    <noscript>Open index.html in a browser with JavaScript enabled. A file preview cannot run the game.</noscript>
+  </section>
+  <script>
+    // Classic scripts also run directly from an extracted folder on a computer.
+    function showLaunchHelp(reason) {
+      var panel = document.getElementById('boot')
+      if (!panel) return
+      var local = location.protocol === 'file:' || location.protocol === 'content:'
+      document.getElementById('bootStatus').textContent = reason
+      document.getElementById('tip').textContent = local
+        ? 'Extract the entire ZIP. Keep index.html, KM6769.js and the assets folder together. Open index.html in a current desktop browser. On a phone use the published game link.'
+        : 'Check the connection and reload. The published folder must contain index.html, KM6769.js and the complete assets folder.'
+      document.getElementById('bootHelp').hidden = false
+    }
+    window.addEventListener('error', function (event) {
+      if (event.target === window) showLaunchHelp('The game could not start in this browser.')
+    })
+    window.setTimeout(function () {
+      var panel = document.getElementById('bootHelp')
+      if (panel && panel.hidden) showLaunchHelp('The game is taking longer than usual to load.')
+    }, 16000)
+  </script>
+  <script src="./assets/start.js" onerror="showLaunchHelp('The starting artwork is missing.')"></script>
+  <script src="./KM6769.js" onerror="showLaunchHelp('The game code could not load.')"></script>
+</body>
+</html>
